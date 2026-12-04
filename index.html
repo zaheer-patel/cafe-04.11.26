@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="description" content="Good coffee, warm company, and something fresh from the oven. Find your little corner at Morrow & Moss Café.">
+  <title>Morrow &amp; Moss — Coffee, baked slowly</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f6f3eb;
+      --paper: #fffdf8;
+      --ink: #29291f;
+      --muted: #77766c;
+      --green: #435b42;
+      --green-dark: #304632;
+      --orange: #d9774c;
+      --line: #e7e2d7;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--cream); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; object-fit: cover; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin: 0 auto; }
+
+    .announcement {
+      padding: 10px 20px;
+      background: var(--green);
+      color: #fffdf8;
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .announcement span { color: #e5b69a; }
+    header { position: sticky; z-index: 10; top: 0; background: rgba(246, 243, 235, .94); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(41, 41, 31, .07); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 20px; font-weight: 700; white-space: nowrap; }
+    .brand-mark { width: 30px; height: 30px; display: grid; place-items: center; border: 1px solid var(--green); border-radius: 50%; color: var(--green); font: 16px var(--serif); }
+    .nav-links { display: flex; align-items: center; gap: 32px; color: #55554b; font-size: 13px; }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-cta { padding: 12px 19px; border: 1px solid var(--green); border-radius: 3px; color: var(--green); font-size: 12px; font-weight: 700; transition: .2s ease; }
+    .nav-cta:hover { color: white; background: var(--green); }
+    .menu-toggle { display: none; padding: 8px; border: 0; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+
+    .hero { display: grid; min-height: 610px; grid-template-columns: 1fr 1fr; align-items: center; gap: 7%; padding: 56px 0 72px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    .eyebrow::before { width: 25px; height: 1px; content: ""; background: var(--orange); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 520px; margin: 19px 0; font: 600 clamp(48px, 6vw, 76px)/1.05 var(--serif); letter-spacing: -.045em; }
+    h1 em { color: var(--green); font-weight: 500; }
+    .hero-copy > p { max-width: 415px; margin-bottom: 28px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 14px; padding: 0 21px; border: 1px solid var(--green); border-radius: 3px; background: var(--green); color: white; font-size: 12px; font-weight: 700; transition: .2s ease; }
+    .button:hover { border-color: var(--green-dark); background: var(--green-dark); transform: translateY(-2px); }
+    .button .arrow { font-size: 18px; font-weight: 400; }
+    .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 33px; color: var(--muted); font-size: 11px; }
+    .avatar-stack { display: flex; padding-left: 4px; }
+    .avatar-stack img { width: 29px; height: 29px; margin-left: -5px; border: 2px solid var(--cream); border-radius: 50%; }
+    .hero-image { position: relative; height: 475px; }
+    .hero-image > img { height: 100%; border-radius: 48% 48% 5px 5px; }
+    .image-tag { position: absolute; right: -25px; bottom: 34px; display: grid; width: 126px; height: 126px; align-content: center; justify-items: center; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; background: var(--orange); color: white; text-align: center; transform: rotate(8deg); }
+    .image-tag strong { font: 600 26px var(--serif); }
+    .image-tag span { margin-top: 4px; font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
+
+    .values { padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .values-row { display: flex; justify-content: space-around; gap: 20px; color: var(--green); font: 500 15px var(--serif); text-align: center; }
+    .values-row span { display: flex; align-items: center; gap: 12px; }
+    .values-row b { color: var(--orange); font: 16px var(--sans); }
+    section.content-section { padding: 100px 0; }
+    .section-heading { max-width: 570px; margin: 0 auto 43px; text-align: center; }
+    .section-heading .eyebrow { justify-content: center; }
+    h2 { margin: 13px 0; font: 600 clamp(34px, 4vw, 48px)/1.12 var(--serif); letter-spacing: -.035em; }
+    .section-heading p { max-width: 440px; margin: 13px auto 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .menu-card { overflow: hidden; border: 1px solid var(--line); background: var(--paper); }
+    .menu-card img { height: 225px; transition: transform .35s ease; }
+    .menu-card:hover img { transform: scale(1.035); }
+    .menu-card-body { padding: 19px 20px 21px; }
+    .menu-card-top { display: flex; justify-content: space-between; gap: 12px; }
+    .menu-card h3 { margin: 0; font: 600 19px var(--serif); }
+    .price { color: var(--green); font-size: 13px; font-weight: 700; }
+    .menu-card p { margin: 9px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .menu-link { display: block; width: fit-content; margin: 34px auto 0; padding-bottom: 4px; border-bottom: 1px solid var(--orange); color: var(--green); font-size: 12px; font-weight: 700; }
+
+    .story { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 9%; padding: 74px 8%; background: #eae8dc; }
+    .story-image { position: relative; height: 410px; }
+    .story-image img { height: 100%; border-radius: 3px; }
+    .story-stamp { position: absolute; right: -26px; bottom: 22px; display: grid; width: 100px; height: 100px; place-content: center; border-radius: 50%; background: var(--paper); color: var(--green); font: 600 13px/1.35 var(--serif); text-align: center; transform: rotate(-8deg); }
+    .story-copy .eyebrow { margin-bottom: 18px; }
+    .story-copy h2 { max-width: 400px; margin-bottom: 17px; }
+    .story-copy p { color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .story-copy .button { margin-top: 7px; }
+
+    .visit { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; padding: 50px; border: 1px solid var(--line); background: var(--paper); }
+    .visit h2 { margin-bottom: 15px; }
+    .visit-copy > p { max-width: 380px; color: var(--muted); font-size: 13px; line-height: 1.8; }
+    .visit-details { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 28px 0; }
+    .visit-details strong { display: block; margin-bottom: 7px; color: var(--green); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+    .visit-details span { color: #65655b; font-size: 12px; line-height: 1.75; }
+    .map-card { position: relative; min-height: 300px; overflow: hidden; background: #d8ddce; }
+    .map-card img { position: absolute; inset: 0; height: 100%; opacity: .76; }
+    .map-label { position: absolute; top: 50%; left: 50%; display: grid; width: 150px; height: 82px; place-content: center; border-radius: 4px; background: var(--paper); box-shadow: 0 8px 26px #26332224; text-align: center; transform: translate(-50%, -50%); }
+    .map-label strong { color: var(--green); font: 600 17px var(--serif); }
+    .map-label span { margin-top: 4px; color: var(--muted); font-size: 10px; }
+
+    .newsletter { padding: 65px 24px; background: var(--green); color: white; text-align: center; }
+    .newsletter .eyebrow { justify-content: center; color: #e8c1a8; }
+    .newsletter h2 { margin: 13px 0 10px; }
+    .newsletter p { margin-bottom: 24px; color: #e1e4dc; font-size: 13px; }
+    .newsletter-form { display: flex; width: min(420px, 100%); margin: 0 auto; }
+    .newsletter-form input { width: 100%; min-width: 0; padding: 14px; border: 1px solid #ffffff60; border-right: 0; border-radius: 3px 0 0 3px; outline: 0; background: transparent; color: white; font: 12px var(--sans); }
+    .newsletter-form input::placeholder { color: #e1e4dc; }
+    .newsletter-form button { padding: 0 17px; border: 1px solid #e7b08f; border-radius: 0 3px 3px 0; background: #e7b08f; color: var(--ink); font: 700 11px var(--sans); cursor: pointer; white-space: nowrap; }
+    #form-message { min-height: 18px; margin: 12px 0 0; color: #f2d6c4; font-size: 12px; }
+    footer { padding: 34px 0; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .footer-note, .footer-links { color: var(--muted); font-size: 11px; }
+    .footer-links { display: flex; gap: 20px; }
+    .footer-links a:hover { color: var(--green); }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .nav { min-height: 66px; }
+      .menu-toggle { display: block; }
+      .nav-links { position: absolute; top: 65px; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 18px 18px; border-bottom: 1px solid var(--line); background: var(--cream); }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 12px 4px; }
+      .nav-cta { width: fit-content; margin-top: 6px; padding: 11px 16px !important; }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 38px; padding: 54px 0 54px; }
+      h1 { max-width: 500px; font-size: clamp(48px, 14vw, 68px); }
+      .hero-image { height: min(110vw, 450px); margin: 0 13px 0 0; }
+      .image-tag { right: -13px; width: 105px; height: 105px; }
+      .image-tag strong { font-size: 22px; }
+      .values-row { flex-wrap: wrap; justify-content: center; gap: 15px 25px; font-size: 13px; }
+      .values-row span { gap: 7px; }
+      section.content-section { padding: 72px 0; }
+      .menu-grid { grid-template-columns: 1fr; gap: 15px; }
+      .menu-card { display: grid; grid-template-columns: 38% 1fr; min-height: 145px; }
+      .menu-card img { height: 100%; min-height: 145px; }
+      .menu-card-body { align-self: center; padding: 15px; }
+      .menu-card h3 { font-size: 17px; }
+      .story { grid-template-columns: 1fr; gap: 36px; padding: 48px 24px; }
+      .story-image { height: 320px; margin-right: 12px; }
+      .story-stamp { right: -12px; width: 85px; height: 85px; font-size: 12px; }
+      .visit { grid-template-columns: 1fr; gap: 30px; padding: 27px 22px; }
+      .visit-details { gap: 18px; }
+      .map-card { min-height: 230px; }
+      .newsletter { padding: 55px 20px; }
+      .footer-row { flex-direction: column; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">A little comfort, freshly brewed <span>·</span> Open daily from 7:30</div>
+  <header>
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Morrow and Moss home"><span class="brand-mark">M</span> morrow &amp; moss</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#menu">Our menu</a>
+        <a href="#story">Our story</a>
+        <a href="#visit">Find us</a>
+        <a class="nav-cta" href="#visit">Come on in <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow">Your neighborhood coffee spot</div>
+        <h1>Make room for <em>the good</em> in every day.</h1>
+        <p>Thoughtful coffee, still-warm pastries, and a table that’s always yours. Come as you are; stay a little longer.</p>
+        <a class="button" href="#menu">Find your new favorite <span class="arrow" aria-hidden="true">→</span></a>
+        <div class="hero-note">
+          <div class="avatar-stack" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=64&amp;h=64&amp;q=75" alt="">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=64&amp;h=64&amp;q=75" alt="">
+            <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&amp;fit=crop&amp;w=64&amp;h=64&amp;q=75" alt="">
+          </div>
+          <span>A happy little corner of the neighborhood</span>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&amp;fit=crop&amp;w=1100&amp;q=85" alt="Sunlit neighborhood café with welcoming tables">
+        <div class="image-tag"><strong>Good<br>things</strong><span>are brewing</span></div>
+      </div>
+    </section>
+
+    <div class="values">
+      <div class="values-row wrap">
+        <span><b>✳</b> Locally roasted</span>
+        <span><b>✳</b> Baked fresh daily</span>
+        <span><b>✳</b> Always made with care</span>
+      </div>
+    </div>
+
+    <section class="content-section wrap" id="menu">
+      <div class="section-heading">
+        <div class="eyebrow">A few everyday favorites</div>
+        <h2>Made with care.<br>Enjoyed wherever.</h2>
+        <p>Start slow, take it to go, or settle in with something lovely from the counter.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Freshly made latte with delicate latte art" loading="lazy">
+          <div class="menu-card-body"><div class="menu-card-top"><h3>Honey oat latte</h3><span class="price">$5.50</span></div><p>Our house espresso, steamed oat milk &amp; a little local honey.</p></div>
+        </article>
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Freshly baked golden croissants" loading="lazy">
+          <div class="menu-card-body"><div class="menu-card-top"><h3>Butter croissant</h3><span class="price">$4.25</span></div><p>Flaky, golden, and folded by hand before the sun comes up.</p></div>
+        </article>
+        <article class="menu-card">
+          <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Rich chocolate cake made in-house" loading="lazy">
+          <div class="menu-card-body"><div class="menu-card-top"><h3>Little chocolate cake</h3><span class="price">$6.00</span></div><p>Deep cocoa, a soft crumb, and a pinch of flaky sea salt.</p></div>
+        </article>
+      </div>
+      <a class="menu-link" href="#visit">The good stuff is better in person&nbsp; ↗</a>
+    </section>
+
+    <section class="story" id="story">
+      <div class="story-image">
+        <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&amp;fit=crop&amp;w=1000&amp;q=85" alt="Barista carefully pouring a freshly brewed coffee" loading="lazy">
+        <div class="story-stamp">Small batch<br>&amp; big heart</div>
+      </div>
+      <div class="story-copy">
+        <div class="eyebrow">A little about us</div>
+        <h2>More than coffee.<br>A place to land.</h2>
+        <p>Morrow &amp; Moss began with a simple idea: make the kind of place you wish was around the corner. A good cup, a kind hello, and the time to enjoy both.</p>
+        <p>We work with growers and makers who care as much as we do, and keep our menu seasonal, thoughtful, and never too serious.</p>
+        <a class="button" href="#visit">Get to know us <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="content-section wrap" id="visit">
+      <div class="visit">
+        <div class="visit-copy">
+          <div class="eyebrow">Your table is waiting</div>
+          <h2>Come find<br>your corner.</h2>
+          <p>Pop by for your morning cup, an afternoon pick-me-up, or absolutely no reason at all.</p>
+          <div class="visit-details">
+            <div><strong>Find us</strong><span>18 Garden Lane<br>Brooklyn, NY 11222</span></div>
+            <div><strong>Say hello</strong><span>(718) 555-0148<br>hello@morrowandmoss.com</span></div>
+            <div><strong>Every day</strong><span>Mon–Fri · 7:30–5:00<br>Sat–Sun · 8:00–4:00</span></div>
+            <div><strong>Good to know</strong><span>Plenty of cozy seats<br>Dogs welcome outside</span></div>
+          </div>
+          <a class="button" href="https://maps.google.com/?q=18+Garden+Lane+Brooklyn+NY+11222" target="_blank" rel="noopener noreferrer">Get directions <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+        <div class="map-card" aria-label="Illustrated map marking Morrow and Moss Café">
+          <img src="https://images.unsplash.com/photo-1502920514313-52581002a659?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="" loading="lazy">
+          <div class="map-label"><strong>morrow &amp; moss</strong><span>18 Garden Lane</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter">
+      <div class="eyebrow">A note from your neighborhood</div>
+      <h2>A little good in your inbox.</h2>
+      <p>Seasonal sips, fresh-from-the-oven news, and the occasional hello. Never noise.</p>
+      <form class="newsletter-form" id="newsletter-form">
+        <label for="email" hidden>Your email address</label>
+        <input id="email" name="email" type="email" placeholder="Your email address" required>
+        <button type="submit">Count me in&nbsp; →</button>
+      </form>
+      <p id="form-message" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-row wrap">
+      <a class="brand" href="#home"><span class="brand-mark">M</span> morrow &amp; moss</a>
+      <span class="footer-note">Made for slow mornings &amp; good company.</span>
+      <div class="footer-links"><a href="#menu">Menu</a><a href="#story">Our story</a><a href="#visit">Visit</a></div>
+    </div>
+  </footer>
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      navLinks.classList.toggle("open", !isOpen);
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        navLinks.classList.remove("open");
+      }
+    });
+
+    document.querySelector("#newsletter-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const email = document.querySelector("#email");
+      document.querySelector("#form-message").textContent =
+        `Thanks for stopping by! ${email.value} is on the list.`;
+      event.currentTarget.reset();
+    });
+  </script>
+</body>
+</html>
